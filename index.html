@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crochet by Loki — Handmade Crochet & Beadwork</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF6F1;
+      --surface: #FFFFFF;
+      --surface-soft: #F3ECE3;
+      --text: #2A1D17;
+      --text-muted: #736056;
+      --primary: #8C3B2B;
+      --primary-dark: #6D2B1E;
+      --accent: #E83E8C;
+      --accent-soft: #FCE7F1;
+      --border: #E6DDD3;
+      --shadow: 0 10px 25px rgba(42, 29, 23, 0.06);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 100px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(180deg, #F3E9DE 0%, var(--bg) 100%);
+      padding: 28px 16px 18px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-monogram {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFF9F3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      box-shadow: 0 6px 16px rgba(140, 59, 43, 0.25);
+      border: 3px solid #FFF9F3;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .info-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    /* Container & Grid */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 12px 24px;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* Product Card */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease;
+    }
+
+    .img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(42, 29, 23, 0.85);
+      color: #FFF;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* Price ABOVE Title */
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .price {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .title {
+      font-family: 'Fraunces', serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* Interactive Option Pills */
+    .options-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .opt-pill {
+      font-family: inherit;
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .opt-pill.active {
+      background: var(--primary);
+      color: #FFF;
+      border-color: var(--primary);
+    }
+
+    .card-footer {
+      margin-top: auto;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 9px 10px;
+      border: none;
+      border-radius: 11px;
+      background: var(--text);
+      color: #FFF;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .add-btn:active {
+      transform: scale(0.98);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 3px;
+    }
+
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .step-qty {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Custom Note Box */
+    .note-box {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .note-box strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.84rem;
+    }
+
+    /* Fixed Bottom Bag Bubble */
+    .bag-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: calc(100% - 32px);
+      max-width: 420px;
+    }
+
+    .bag-bubble {
+      width: 100%;
+      background: var(--primary);
+      color: #FFF;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(140, 59, 43, 0.38);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .bag-bubble:active {
+      transform: scale(0.98);
+    }
+
+    .bag-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .bag-count {
+      background: #FFF;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 16, 12, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px 26px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.18);
+      animation: slideUp 0.22s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.2rem;
+    }
+
+    .close-btn {
+      background: var(--surface-soft);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .bag-items {
+      overflow-y: auto;
+      padding: 12px 0;
+      flex: 1;
+    }
+
+    .empty-bag {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .bag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bag-row:last-child {
+      border-bottom: none;
+    }
+
+    .bag-item-info {
+      flex: 1;
+    }
+
+    .bag-item-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .bag-item-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .bag-row-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .notes-input {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .subtotal-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+    }
+
+    .copy-btn {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wa-btn {
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: #25D366;
+      color: #FFF;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .wa-btn.disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-monogram">CL</div>
+    <h1>Crochet by Loki</h1>
+    <p class="tagline">Handmade Crochet Sets, Footwear &amp; Custom Beadwork</p>
+    <div class="badge-row">
+      <span class="info-pill">Made to Order</span>
+      <span class="info-pill">Custom Colours</span>
+      <span class="info-pill">Order via WhatsApp</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-label">Featured Pieces</div>
+    <div class="catalog-grid" id="catalogGrid"></div>
+
+    <div class="note-box">
+      <strong>Customisation Note</strong>
+      Add your preferred colours, sizing, or lettering for beadwork in your order note before sending on WhatsApp.
+    </div>
+  </main>
+
+  <!-- Fixed Bottom Oval Bag Bubble -->
+  <div class="bag-bar">
+    <button class="bag-bubble" id="openBagBtn" type="button">
+      <span class="bag-left">
+        <span class="bag-count" id="bagCount">0</span>
+        <span>View Order Bag</span>
+      </span>
+      <span id="bagBubbleTotal">R0</span>
+    </button>
+  </div>
+
+  <!-- Bag Summary Modal -->
+  <div class="modal-backdrop" id="bagModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Your Order Bag</h2>
+        <button class="close-btn" id="closeBagBtn" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="bag-items" id="bagItemsList"></div>
+
+      <input
+        type="text"
+        id="orderNotes"
+        class="notes-input"
+        placeholder="Add colour preferences, shoe size, or beadwork name..."
+      />
+
+      <div class="subtotal-bar">
+        <span>Estimated Subtotal</span>
+        <span id="modalSubtotal">R0</span>
+      </div>
+
+      <div class="modal-actions">
+        <button class="copy-btn" id="copyOrderBtn" type="button">Copy Summary</button>
+        <a class="wa-btn disabled" id="waOrderLink" href="#" target="_blank" rel="noopener">
+          Send on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "27751497471";
+    const BUSINESS_NAME = "Crochet by Loki";
+
+    const PRODUCTS = [
+      {
+        id: "two-piece",
+        title: "Two-Piece Crochet",
+        subtitle: "Handmade crochet halter & skirt set",
+        tag: "Custom Fit",
+        image: "IMG_5100.jpg",
+        options: [
+          { label: "Standard (With Shells)", price: 320 },
+          { label: "Small (Without Shells)", price: 290 }
+        ]
+      },
+      {
+        id: "bow-flip-flops",
+        title: "Bow Flip Flops",
+        subtitle: "Hand-crocheted statement bow straps",
+        tag: "Handmade",
+        image: "IMG_5101.jpg",
+        options: [
+          { label: "Standard Pair", price: 120 }
+        ]
+      },
+      {
+        id: "ndebele-umncamo",
+        title: "Ndebele Umncamo",
+        subtitle: "4 to 6 colours • Custom beadwork",
+        tag: "4–6 Colours",
+        image: "IMG_5099.jpg",
+        options: [
+          { label: "4 to 6 Colours", price: 150 }
+        ]
+      },
+      {
+        id: "ucu-in-a-box",
+        title: "Ucu in a Box",
+        subtitle: "2 to 3 colours • Gift box included",
+        tag: "Gift Ready",
+        image: "IMG_5098.jpg",
+        options: [
+          { label: "2 to 3 Colours", price: 130 }
+        ]
+      }
+    ];
+
+    // Track selected option index per product
+    const selectedOptionIdx = {};
+    PRODUCTS.forEach(p => { selectedOptionIdx[p.id] = 0; });
+
+    // Cart keyed by `${productId}__${optionIndex}`
+    const cart = {};
+
+    const catalogGrid = document.getElementById("catalogGrid");
+    const bagCountEl = document.getElementById("bagCount");
+    const bagBubbleTotalEl = document.getElementById("bagBubbleTotal");
+    const bagModal = document.getElementById("bagModal");
+    const bagItemsList = document.getElementById("bagItemsList");
+    const modalSubtotalEl = document.getElementById("modalSubtotal");
+    const orderNotesInput = document.getElementById("orderNotes");
+    const copyOrderBtn = document.getElementById("copyOrderBtn");
+    const waOrderLink = document.getElementById("waOrderLink");
+
+    function getCartKey(productId, optIdx) {
+      return `${productId}__${optIdx}`;
+    }
+
+    function renderCatalog() {
+      catalogGrid.innerHTML = PRODUCTS.map(product => {
+        const activeIdx = selectedOptionIdx[product.id];
+        const currentOpt = product.options[activeIdx];
+        const key = getCartKey(product.id, activeIdx);
+        const qty = cart[key] ? cart[key].qty : 0;
+
+        const pillsHtml = product.options.length > 1
+          ? `<div class="options-group">
+              ${product.options.map((opt, idx) => `
+                <button
+                  type="button"
+                  class="opt-pill ${idx === activeIdx ? "active" : ""}"
+                  onclick="selectOption('${product.id}', ${idx})"
+                >${opt.label}</button>
+              `).join("")}
+            </div>`
+          : `<div class="options-group">
+              <span class="opt-pill active" style="cursor:default;">${currentOpt.label}</span>
+            </div>`;
+
+        const actionHtml = qty === 0
+          ? `<button type="button" class="add-btn" onclick="updateQty('${product.id}', ${activeIdx}, 1)">+ Add to Bag</button>`
+          : `<div class="stepper">
+              <button type="button" class="step-btn" onclick="updateQty('${product.id}', ${activeIdx}, -1)">&minus;</button>
+              <span class="step-qty">${qty} in bag</span>
+              <button type="button" class="step-btn" onclick="updateQty('${product.id}', ${activeIdx}, 1)">+</button>
+            </div>`;
+
+        return `
+          <article class="card">
+            <div class="img-wrap">
+              <img src="${product.image}" alt="${product.title}" loading="lazy" />
+              <span class="card-tag">${product.tag}</span>
+            </div>
+            <div class="card-body">
+              <div class="price-row">
+                <span class="price">R${currentOpt.price}</span>
+              </div>
+              <h2 class="title">${product.title}</h2>
+              <p class="subtitle">${product.subtitle}</p>
+              ${pillsHtml}
+              <div class="card-footer">
+                ${actionHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.selectOption = function(productId, optIdx) {
+      selectedOptionIdx[productId] = optIdx;
+      renderCatalog();
+    };
+
+    window.updateQty = function(productId, optIdx, delta) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      const option = product.options[optIdx];
+      const key = getCartKey(productId, optIdx);
+
+      if (!cart[key]) {
+        cart[key] = {
+          productId,
+          optIdx,
+          title: product.title,
+          optionLabel: option.label,
+          price: option.price,
+          qty: 0
+        };
+      }
+
+      cart[key].qty += delta;
+      if (cart[key].qty <= 0) {
+        delete cart[key];
+      }
+
+      renderCatalog();
+      renderBag();
+    };
+
+    function getOrderSummaryText() {
+      const entries = Object.values(cart);
+      if (entries.length === 0) return "";
+
+      let total = 0;
+      const lines = entries.map(item => {
+        const lineTotal = item.price * item.qty;
+        total += lineTotal;
+        return `• ${item.qty}x ${item.title} (${item.optionLabel}) — R${lineTotal}`;
+      });
+
+      const note = orderNotesInput.value.trim();
+      let text = `Hi ${BUSINESS_NAME}! I'd like to place an order:\n\n${lines.join("\n")}\n\nEstimated Total: R${total}`;
+      if (note) {
+        text += `\nNotes: ${note}`;
+      }
+      return text;
+    }
+
+    function renderBag() {
+      const entries = Object.values(cart);
+      let totalQty = 0;
+      let subtotal = 0;
+
+      entries.forEach(item => {
+        totalQty += item.qty;
+        subtotal += item.price * item.qty;
+      });
+
+      bagCountEl.textContent = totalQty;
+      bagBubbleTotalEl.textContent = `R${subtotal}`;
+      modalSubtotalEl.textContent = `R${subtotal}`;
+
+      if (entries.length === 0) {
+        bagItemsList.innerHTML = `<div class="empty-bag">Your bag is empty. Tap "+ Add to Bag" on any item to get started.</div>`;
+        waOrderLink.classList.add("disabled");
+        waOrderLink.href = "#";
+      } else {
+        bagItemsList.innerHTML = entries.map(item => `
+          <div class="bag-row">
+            <div class="bag-item-info">
+              <div class="bag-item-title">${item.title}</div>
+              <div class="bag-item-meta">${item.optionLabel} • R${item.price} each</div>
+            </div>
+            <div class="bag-row-controls">
+              <button type="button" class="mini-btn" onclick="updateQty('${item.productId}', ${item.optIdx}, -1)">&minus;</button>
+              <span style="font-weight:700; font-size:0.85rem; min-width:18px; text-align:center;">${item.qty}</span>
+              <button type="button" class="mini-btn" onclick="updateQty('${item.productId}', ${item.optIdx}, 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+
+        const encoded = encodeURIComponent(getOrderSummaryText());
+        waOrderLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+        waOrderLink.classList.remove("disabled");
+      }
+    }
+
+    orderNotesInput.addEventListener("input", () => {
+      if (Object.keys(cart).length > 0) {
+        const encoded = encodeURIComponent(getOrderSummaryText());
+        waOrderLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+      }
+    });
+
+    copyOrderBtn.addEventListener("click", () => {
+      const text = getOrderSummaryText();
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = copyOrderBtn.textContent;
+        copyOrderBtn.textContent = "Copied!";
+        setTimeout(() => { copyOrderBtn.textContent = orig; }, 1600);
+      });
+    });
+
+    document.getElementById("openBagBtn").addEventListener("click", () => {
+      renderBag();
+      bagModal.classList.add("open");
+    });
+
+    document.getElementById("closeBagBtn").addEventListener("click", () => {
+      bagModal.classList.remove("open");
+    });
+
+    bagModal.addEventListener("click", (e) => {
+      if (e.target === bagModal) {
+        bagModal.classList.remove("open");
+      }
+    });
+
+    renderCatalog();
+    renderBag();
+  </script>
+</body>
+</html>
